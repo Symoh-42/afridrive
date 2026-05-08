@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --black: #0a0a0a;
+  --yellow: #F5C518;
+  --white: #f8f8f8;
+  --gray: #141414;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--black); color: var(--white); font-family: 'Rajdhani', sans-serif; overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Bebas Neue', cursive; letter-spacing: 0.04em; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-fade-up { animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+.ticker-inner { animation: ticker 28s linear infinite; display: flex; white-space: nowrap; }
+
+.card {
+  background: var(--gray);
+  border: 1px solid #2a2a2a;
+  transition: all 0.3s ease;
+}
+.card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+
+.vehicle-card {
+  background: var(--gray);
+  border: 1px solid #252525;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.vehicle-card:hover {
+  border-color: var(--yellow);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(245, 197, 24, 0.1);
+}
+.vehicle-card img { transition: transform 0.4s ease; }
+.vehicle-card:hover img { transform: scale(1.05); }
